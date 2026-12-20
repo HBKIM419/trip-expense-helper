@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>출장 경비 정리기</title>
+  <meta name="description" content="출장 영수증을 입력하면 원화 기준 합계와 법인카드·개인 정산 금액을 자동으로 정리해 주는 무료 웹 도구입니다. CSV·인쇄 내보내기 지원.">
+  <meta name="theme-color" content="#2563eb">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 14h24v36l-6-4-6 4-6-4-6 4V14z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 24h12M26 32h12M26 40h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h12a1 1 0 0 1 1 1v16l-2.5-1.5L14 20l-2-1.5L10 20l-2.5-1.5L5 20V4a1 1 0 0 1 1-1Z"/>
+            <path d="M8.5 8h7M8.5 11.5h7M8.5 15h4"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>출장 경비 정리기</h1>
+          <p class="brand-sub">영수증을 넣으면 원화 합계와 정산 구분까지 한 번에 <span id="saveStatus" class="save-status" aria-live="polite">자동 저장</span></p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <button type="button" id="btnSample" class="btn btn-ghost">샘플 데이터 불러오기</button>
+        <button type="button" id="btnReset" class="btn btn-ghost danger">전체 초기화</button>
+        <button type="button" id="btnCsv" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          CSV 다운로드
+        </button>
+        <button type="button" id="btnPrint" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/></svg>
+          인쇄 · PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card trip-card" aria-labelledby="tripHeading">
+      <div class="card-head">
+        <h2 id="tripHeading">출장 정보</h2>
+        <span class="hint">모든 합계는 원화(KRW)로 환산됩니다</span>
+      </div>
+      <div class="trip-grid">
+        <label class="field field-wide">
+          <span>출장명</span>
+          <input id="tripName" type="text" maxlength="80" placeholder="예) 부산 고객사 미팅 출장" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>시작일</span>
+          <input id="tripStart" type="date">
+        </label>
+        <label class="field">
+          <span>종료일</span>
+          <input id="tripEnd" type="date">
+        </label>
+        <label class="field">
+          <span>출장지</span>
+          <input id="tripPlace" type="text" maxlength="60" placeholder="예) 부산" autocomplete="off">
+        </label>
+      </div>
+      <fieldset class="rates">
+        <legend>환율 설정 <span class="hint">1 외화 = 원, 실제 적용 환율로 수정하세요 (예시값)</span></legend>
+        <div class="rate-grid">
+          <div class="rate-item is-fixed" title="기준 통화">
+            <span class="cur">KRW 원</span>
+            <input type="text" value="1" readonly aria-label="KRW 환율 (기준 통화 1원)">
+            <span class="unit">기준</span>
+          </div>
+          <label class="rate-item">
+            <span class="cur">USD 달러</span>
+            <input id="rateUSD" type="number" min="0.01" step="any" inputmode="decimal" aria-label="1 미국 달러당 원화 환율">
+            <span class="unit">원</span>
+          </label>
+          <label class="rate-item">
+            <span class="cur">CNY 위안</span>
+            <input id="rateCNY" type="number" min="0.01" step="any" inputmode="decimal" aria-label="1 중국 위안당 원화 환율">
+            <span class="unit">원</span>
+          </label>
+          <label class="rate-item">
+            <span class="cur">JPY 엔</span>
+            <input id="rateJPY" type="number" min="0.01" step="any" inputmode="decimal" aria-label="1 일본 엔당 원화 환율">
+            <span class="unit">원</span>
+          </label>
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="dashboard" aria-label="요약 대시보드">
+      <div class="card total-card">
+        <p class="card-label">총 지출 · 원화 환산</p>
+        <p class="total-amount" id="sumTotal">0원</p>
+        <p class="total-meta" id="sumMeta">영수증 0건</p>
+        <div class="split-bar" aria-hidden="true">
+          <div id="barCorp"></div>
+          <div id="barPersonal"></div>
+        </div>
+        <div class="total-split">
+          <div><span class="dot corp"></span>법인카드 <strong id="totalCorp">0원</strong></div>
+          <div><span class="dot personal"></span>개인 정산대상 <strong id="totalPersonal">0원</strong></div>
+        </div>
+      </div>
+
+      <div class="card pay-card">
+        <p class="card-label">결제수단별 합계</p>
+        <ul class="pay-list">
+          <li><span>법인카드</span><strong id="payCorp">0원</strong></li>
+          <li><span>개인카드</span><strong id="payPersonalCard">0원</strong></li>
+          <li><span>현금</span><strong id="payCash">0원</strong></li>
+        </ul>
+        <div class="settle-box">
+          <span>개인 정산대상<small>개인카드 + 현금</small></span>
+          <strong id="paySettle">0원</strong>
+        </div>
+      </div>
+
+      <div class="card cat-card">
+        <p class="card-label">카테고리별 합계</p>
+        <div id="catChart" class="cat-chart"></div>
+      </div>
+
+      <div class="card date-card">
+        <p class="card-label">날짜별 소계</p>
+        <div id="dateList" class="date-list"></div>
+      </div>
+    </section>
+
+    <section class="card receipts-card" aria-labelledby="receiptsHeading">
+      <div class="card-head">
+        <h2 id="receiptsHeading">영수증 내역 <span id="receiptCount" class="count-pill">0건</span></h2>
+        <span class="hint">입력 즉시 이 브라우저에 자동 저장됩니다</span>
+      </div>
+
+      <form id="receiptForm" class="receipt-form no-print" novalidate>
+        <div class="form-title" id="formTitle">영수증 추가</div>
+        <div class="form-grid">
+          <label class="field f-date">
+            <span>날짜</span>
+            <input id="fDate" type="date" required>
+          </label>
+          <label class="field f-name">
+            <span>항목명</span>
+            <input id="fName" type="text" maxlength="60" placeholder="예) KTX 편도, 호텔 1박" autocomplete="off" required>
+          </label>
+          <label class="field f-cat">
+            <span>카테고리</span>
+            <select id="fCategory">
+              <option value="교통">교통</option>
+              <option value="숙박">숙박</option>
+              <option value="식비">식비</option>
+              <option value="통신">통신</option>
+              <option value="소모품">소모품</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label class="field f-pay">
+            <span>결제수단</span>
+            <select id="fPayment">
+              <option value="법인카드">법인카드</option>
+              <option value="개인카드">개인카드</option>
+              <option value="현금">현금</option>
+            </select>
+          </label>
+          <label class="field f-cur">
+            <span>통화</span>
+            <select id="fCurrency">
+              <option value="KRW">KRW 원</option>
+              <option value="USD">USD 달러</option>
+              <option value="CNY">CNY 위안</option>
+              <option value="JPY">JPY 엔</option>
+            </select>
+          </label>
+          <label class="field f-amount">
+            <span>금액 <small id="rateHint" class="rate-hint"></small></span>
+            <input id="fAmount" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off" required>
+          </label>
+          <label class="field f-memo">
+            <span>메모 <small class="opt">(선택)</small></span>
+            <input id="fMemo" type="text" maxlength="80" placeholder="예) 조식 포함" autocomplete="off">
+          </label>
+          <div class="f-actions">
+            <button type="submit" id="btnSubmit" class="btn btn-primary">추가</button>
+            <button type="button" id="btnCancelEdit" class="btn btn-ghost" hidden>취소</button>
+          </div>
+        </div>
+        <p id="formError" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <div id="receiptList" class="receipt-list"></div>
+    </section>
+
+    <div id="printSheet" class="print-sheet"></div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="modal" class="modal-backdrop no-print" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">확인</h3>
+      <p id="modalBody"></p>
+      <div class="modal-actions">
+        <button type="button" id="modalCancel" class="btn btn-ghost">취소</button>
+        <button type="button" id="modalConfirm" class="btn btn-primary">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <noscript>
+    <p class="noscript">이 도구는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜고 다시 열어 주세요.</p>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>
