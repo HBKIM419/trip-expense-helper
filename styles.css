@@ -912,6 +912,47 @@ select {
   font-size: 15px;
 }
 
+/* ---------- Footer ---------- */
+.app-footer {
+  border-top: 1px solid rgba(226, 232, 240, .9);
+  background: rgba(255, 255, 255, .55);
+  padding: 22px 0 28px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand { min-width: 0; }
+
+.footer-name {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+.footer-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.footer-link { text-decoration: none; }
+
 /* ---------- Print sheet (screen: hidden) ---------- */
 .print-sheet { display: none; }
 
@@ -953,6 +994,9 @@ select {
   .cat-row { grid-template-columns: 62px minmax(0, 1fr) 96px; gap: 8px; }
   .cat-label { font-size: 12.5px; }
   .date-list { max-height: 230px; }
+  .app-footer { padding: 18px 0 24px; }
+  .footer-inner { flex-direction: column; align-items: stretch; gap: 12px; }
+  .footer-actions .btn { width: 100%; }
 }
 
 @media (max-width: 430px) {
@@ -978,9 +1022,11 @@ select {
   }
 
   body > .app-header,
+  body > .app-footer,
   body > .toast,
   body > .modal-backdrop,
-  body > .noscript { display: none !important; }
+  body > .noscript,
+  .no-print { display: none !important; }
 
   main.wrap {
     display: block !important;

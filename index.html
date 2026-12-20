@@ -6,6 +6,34 @@
   <title>출장 경비 정리기</title>
   <meta name="description" content="출장 영수증을 입력하면 원화 기준 합계와 법인카드·개인 정산 금액을 자동으로 정리해 주는 무료 웹 도구입니다. CSV·인쇄 내보내기 지원.">
   <meta name="theme-color" content="#2563eb">
+  <link rel="canonical" href="https://hbkim419.github.io/trip-expense-helper/">
+  <meta name="keywords" content="출장 경비 정리, 법인카드 정산, 외화 환산, 영수증 CSV, 출장 정산서, 무료 웹 도구">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="HB오토랩">
+  <meta property="og:title" content="출장 경비 정리기 — 법인카드·개인 정산 자동 계산">
+  <meta property="og:description" content="출장 영수증을 입력하면 원화 환산 합계와 법인카드·개인 정산 금액을 자동으로 정리해 주는 무료 웹 도구입니다. CSV·인쇄 내보내기 지원.">
+  <meta property="og:url" content="https://hbkim419.github.io/trip-expense-helper/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="출장 경비 정리기 — 법인카드·개인 정산 자동 계산">
+  <meta name="twitter:description" content="출장 영수증을 입력하면 원화 환산 합계와 법인카드·개인 정산 금액을 자동으로 정리해 주는 무료 웹 도구입니다. CSV·인쇄 내보내기 지원.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "출장 경비 정리기",
+    "url": "https://hbkim419.github.io/trip-expense-helper/",
+    "description": "출장 영수증을 입력하면 원화 환산 합계와 법인카드·개인 정산 금액을 자동으로 정리해 주는 무료 웹 도구입니다. CSV·인쇄 내보내기 지원.",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "ko",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  }
+  </script>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M20 14h24v36l-6-4-6 4-6-4-6 4V14z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M26 24h12M26 32h12M26 40h8' stroke='white' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -195,6 +223,21 @@
 
     <div id="printSheet" class="print-sheet"></div>
   </main>
+
+  <footer class="app-footer no-print">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <p class="footer-name">HB오토랩</p>
+        <p class="footer-desc">무료 정적 도구 · 입력한 내용은 브라우저에만 저장되고 서버로 전송되지 않아요. 회사 양식 맞춤 엑셀·웹 자동화, AI 워크플로 제작도 준비 중이에요.</p>
+      </div>
+      <div class="footer-actions">
+        <a class="btn btn-ghost footer-link" href="https://github.com/HBKIM419/trip-expense-helper" target="_blank" rel="noopener noreferrer">GitHub에서 보기</a>
+        <!-- 크몽 승인 후 연결 슬롯: 상품 승인 후 실제 크몽 상품 URL을 채운 아래 버튼을 활성화하세요.
+        <a class="btn btn-primary footer-link" href="크몽_상품_실제_URL" target="_blank" rel="noopener noreferrer">크몽에서 의뢰하기</a>
+        -->
+      </div>
+    </div>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
