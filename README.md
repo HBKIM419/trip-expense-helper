@@ -23,9 +23,12 @@
 - 소스 코드: https://github.com/HBKIM419/trip-expense-helper
 - 라이브 데모: https://hbkim419.github.io/trip-expense-helper/
 
-## 맞춤 자동화 도구 (준비 중)
+## 맞춤 자동화 도구 · 템플릿 (크몽 HB오토랩)
 
-HB오토랩의 회사 양식 맞춤 엑셀·웹 자동화, AI 워크플로 제작 도구도 준비 중입니다. 준비가 끝나면 이 페이지와 README에 안내를 추가할 예정이며, 현재 연결된 별도의 유료 상품 링크는 없습니다.
+HB오토랩의 유료 서비스는 크몽에서 의뢰·구매할 수 있습니다.
+
+- **엑셀/웹 반복 업무 파이썬 AI 자동화해 드립니다**: https://kmong.com/gig/954133
+- **옵시디언과 멀티 AI 협업 업무 워크플로 템플릿 팩**: https://kmong.com/gig/956027
 
 ## 라이선스
 
